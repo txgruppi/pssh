@@ -23,6 +23,12 @@ well.
 - SSH agent running with your keys loaded
 - Access to target hosts via SSH key authentication
 
+### Install with Go
+
+```bash
+go install github.com/txgruppi/pssh@latest
+```
+
 ### Build from Source
 
 ```bash

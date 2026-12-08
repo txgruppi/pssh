@@ -29,7 +29,7 @@ func run() error {
 			&cli.StringFlag{
 				Name:     "hosts",
 				Required: true,
-				Usage:    "Path to JSON file with hosts definitions",
+				Usage:    "Path to hosts file (.json, .json5, .jsonl, .yaml, .yml, .toml, or .csv)",
 			},
 			&cli.StringSliceFlag{
 				Name:  "tag",

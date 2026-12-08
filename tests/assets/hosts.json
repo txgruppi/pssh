@@ -1,0 +1,9 @@
+[
+    {
+        "name": "host1",
+        "addr": "127.0.0.1",
+        "user": "jsonuser",
+        "sudo_password": "jsonpass",
+        "tags": ["json"]
+    }
+]

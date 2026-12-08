@@ -1,0 +1,2 @@
+name,addr,user,sudo_password,tags
+host8,127.0.0.1,csvuser,csvpass,"c,s,v"

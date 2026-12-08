@@ -1,0 +1,6 @@
+- name: host5
+  addr: 127.0.0.1
+  user: yamluser
+  sudo_password: yamlpass
+  tags:
+    - yaml

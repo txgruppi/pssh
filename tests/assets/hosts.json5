@@ -1,0 +1,14 @@
+// comment
+[
+    {
+        name: "host2", // comment
+        addr: "127.0.0.1",
+        user: "json5user",
+        // comment
+        sudo_password: "json5pass",
+        tags: [
+            "json5"
+        ]
+    }
+]
+// comment

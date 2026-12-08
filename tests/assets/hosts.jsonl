@@ -1,0 +1,2 @@
+{"name": "host3", "addr": "127.0.0.1", "user": "jsonluser", "sudo_password": "jsonlpass", "tags": ["jsonl"]}
+{"name": "host4", "addr": "127.0.0.1", "user": "jsonluser2", "sudo_password": "jsonlpass2", "tags": ["jsonl2"]}

@@ -1,4 +1,4 @@
-module github.com/tgruppi/pssh
+module github.com/txgruppi/pssh
 
 go 1.25.1
 

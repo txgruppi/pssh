@@ -19,7 +19,7 @@ well.
 
 ### Prerequisites
 
-- Go 1.25.1 or later
+- Go 1.26.0 or later
 - SSH agent running with your keys loaded
 - Access to target hosts via SSH key authentication
 
@@ -97,16 +97,22 @@ pssh --hosts hosts.json --tag web --tag production "nginx -t"
 
 ### Command Line Options
 
-- `--hosts` (required): Path to JSON file containing host definitions
+- `--hosts` (required): Path to a hosts file (`.json`, `.json5`, `.jsonl`,
+  `.yaml`, `.yml`, `.toml`, or `.csv`)
 - `--tag`: Filter hosts by tag (can be specified multiple times)
 - `--sudo`: Execute commands with sudo privileges
 - `--dry-run`: Preview actions without executing them
 - `--limit`: Limit number of concurrent connections (default: unlimited)
-- `--timeout`: SSH dial/auth timeout (default: `20s`; does not limit script runtime)
+- `--timeout`: SSH dial/auth timeout (default: `20s`; does not limit script
+  runtime)
 
 ## Hosts File Format
 
-The hosts file is a JSON array containing host definitions:
+The hosts file format is selected by file extension (`.json`, `.json5`,
+`.jsonl`, `.yaml`, `.yml`, `.toml`, `.csv`). Each format expresses the same host
+fields; examples below use the same three hosts.
+
+### JSON (`.json`)
 
 ```json
 [
@@ -132,6 +138,113 @@ The hosts file is a JSON array containing host definitions:
         "tags": ["development", "testing"]
     }
 ]
+```
+
+### JSON5 (`.json5`)
+
+```json5
+// JSON5 allows comments and unquoted keys
+[
+    {
+        name: "web-server-01",
+        addr: "192.168.1.10",
+        user: "deploy",
+        sudo_password: "your_sudo_password",
+        tags: ["web", "production", "frontend"]
+    },
+    {
+        name: "db-server-01",
+        addr: "192.168.1.20",
+        user: "admin",
+        sudo_password: "admin_sudo_password",
+        tags: ["database", "production", "backend"]
+    },
+    {
+        name: "dev-server-01",
+        addr: "192.168.1.100",
+        user: "developer",
+        sudo_password: "dev_password",
+        tags: ["development", "testing"]
+    }
+]
+```
+
+### JSON Lines (`.jsonl`)
+
+One JSON object per line (no wrapping array):
+
+```jsonl
+{"name": "web-server-01", "addr": "192.168.1.10", "user": "deploy", "sudo_password": "your_sudo_password", "tags": ["web", "production", "frontend"]}
+{"name": "db-server-01", "addr": "192.168.1.20", "user": "admin", "sudo_password": "admin_sudo_password", "tags": ["database", "production", "backend"]}
+{"name": "dev-server-01", "addr": "192.168.1.100", "user": "developer", "sudo_password": "dev_password", "tags": ["development", "testing"]}
+```
+
+### YAML (`.yaml`, `.yml`)
+
+```yaml
+- name: web-server-01
+  addr: 192.168.1.10
+  user: deploy
+  sudo_password: your_sudo_password
+  tags:
+      - web
+      - production
+      - frontend
+- name: db-server-01
+  addr: 192.168.1.20
+  user: admin
+  sudo_password: admin_sudo_password
+  tags:
+      - database
+      - production
+      - backend
+- name: dev-server-01
+  addr: 192.168.1.100
+  user: developer
+  sudo_password: dev_password
+  tags:
+      - development
+      - testing
+```
+
+### TOML (`.toml`)
+
+Use a top-level `hosts` array of tables:
+
+```toml
+[[hosts]]
+name = "web-server-01"
+addr = "192.168.1.10"
+user = "deploy"
+sudo_password = "your_sudo_password"
+tags = ["web", "production", "frontend"]
+
+[[hosts]]
+name = "db-server-01"
+addr = "192.168.1.20"
+user = "admin"
+sudo_password = "admin_sudo_password"
+tags = ["database", "production", "backend"]
+
+[[hosts]]
+name = "dev-server-01"
+addr = "192.168.1.100"
+user = "developer"
+sudo_password = "dev_password"
+tags = ["development", "testing"]
+```
+
+### CSV (`.csv`)
+
+Columns: `name`, `addr`, `user`, `sudo_password`, `tags`. Tags are
+comma-separated inside one quoted field. An optional header row is skipped when
+it matches those column names.
+
+```csv
+name,addr,user,sudo_password,tags
+web-server-01,192.168.1.10,deploy,your_sudo_password,"web,production,frontend"
+db-server-01,192.168.1.20,admin,admin_sudo_password,"database,production,backend"
+dev-server-01,192.168.1.100,developer,dev_password,"development,testing"
 ```
 
 ### Host Configuration Fields
